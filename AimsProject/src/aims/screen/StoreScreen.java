@@ -36,13 +36,29 @@ public class StoreScreen extends JFrame {
 
     JMenuBar createMenuBar() {
         JMenu menu = new JMenu("Options");
+
         JMenu smUpdateStore = new JMenu("Update Store");
-        smUpdateStore.add(new JMenuItem("Add Book"));
-        smUpdateStore.add(new JMenuItem("Add CD"));
-        smUpdateStore.add(new JMenuItem("Add DVD"));
+        JMenuItem addBook = new JMenuItem("Add Book");
+        addBook.addActionListener(e -> { dispose(); new AddBookToStoreScreen(store, cart); });
+        smUpdateStore.add(addBook);
+
+        JMenuItem addCD = new JMenuItem("Add CD");
+        addCD.addActionListener(e -> { dispose(); new AddCompactDiscToStoreScreen(store, cart); });
+        smUpdateStore.add(addCD);
+
+        JMenuItem addDVD = new JMenuItem("Add DVD");
+        addDVD.addActionListener(e -> { dispose(); new AddDigitalVideoDiscToStoreScreen(store, cart); });
+        smUpdateStore.add(addDVD);
+
         menu.add(smUpdateStore);
-        menu.add(new JMenuItem("View store"));
-        menu.add(new JMenuItem("View cart"));
+
+        JMenuItem viewStore = new JMenuItem("View store");
+        viewStore.addActionListener(e -> { dispose(); new StoreScreen(store, cart); });
+        menu.add(viewStore);
+
+        JMenuItem viewCart = new JMenuItem("View cart");
+        viewCart.addActionListener(e -> new CartScreen(cart));
+        menu.add(viewCart);
 
         JMenuBar menuBar = new JMenuBar();
         menuBar.setLayout(new FlowLayout(FlowLayout.LEFT));

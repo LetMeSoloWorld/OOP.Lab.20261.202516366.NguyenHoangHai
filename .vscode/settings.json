@@ -5,6 +5,6 @@
     "GUIProject/src"
   ],
   "java.project.referencedLibraries": [
-    "D:/IntelliJ IDEA 2026.2.3/plugins/javaFX/lib/**/*.jar"
+    "D:/javafx-sdk-21.0.13.1/lib/*.jar"
   ]
 }

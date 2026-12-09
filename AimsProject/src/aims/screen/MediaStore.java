@@ -1,8 +1,11 @@
 package aims.screen;
 
 import java.awt.*;
+
+import javax.naming.LimitExceededException;
 import javax.swing.*;
 import aims.cart.Cart;
+import aims.exception.PlayerException;
 import aims.media.*;
 
 public class MediaStore extends JPanel {
@@ -22,21 +25,29 @@ public class MediaStore extends JPanel {
         JPanel container = new JPanel(new FlowLayout(FlowLayout.CENTER));
         JButton btnAdd = new JButton("Add to cart");
         btnAdd.addActionListener(e -> {
-            cart.addMedia(media);
-            JOptionPane.showMessageDialog(this, "Added to cart: " + media.getTitle());
+            try {
+                cart.addMedia(media);
+                JOptionPane.showMessageDialog(this, "Added to cart: " + media.getTitle());
+            } catch (LimitExceededException error) {
+                JOptionPane.showMessageDialog(this, error.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
         });
         container.add(btnAdd);
 
         if (media instanceof Playable playable) {
             JButton btnPlay = new JButton("Play");
             btnPlay.addActionListener(e -> {
-                JDialog dialog = new JDialog();
-                dialog.setTitle("Playing Media");
-                dialog.add(new JLabel("Playing: " + media.getTitle(), SwingConstants.CENTER));
-                dialog.setSize(300, 150);
-                dialog.setLocationRelativeTo(this);
-                dialog.setVisible(true);
-                playable.play();
+                try {
+                    playable.play();
+                    JDialog dialog = new JDialog();
+                    dialog.setTitle("Playing Media");
+                    dialog.add(new JLabel("Playing: " + media.getTitle(), SwingConstants.CENTER));
+                    dialog.setSize(300, 150);
+                    dialog.setLocationRelativeTo(this);
+                    dialog.setVisible(true);
+                } catch (PlayerException error) {
+                    JOptionPane.showMessageDialog(this, error.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                }
             });
             container.add(btnPlay);
         }

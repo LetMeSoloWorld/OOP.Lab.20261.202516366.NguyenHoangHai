@@ -2,7 +2,12 @@ package aims;
 
 import java.util.Collections;
 import java.util.Scanner;
+
+import javax.naming.LimitExceededException;
+import javax.swing.JOptionPane;
+
 import aims.cart.Cart;
+import aims.exception.PlayerException;
 import aims.media.*;
 import aims.store.Store;
 
@@ -50,12 +55,26 @@ public class Aims {
             } else if (choice == 2) {
                 System.out.print("Enter title: ");
                 Media m = store.findByTitle(sc.nextLine());
-                if (m != null) cart.addMedia(m);
+                if (m != null) {
+                    try {
+                        cart.addMedia(m);
+                    } catch (LimitExceededException e) {
+                        JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                        e.printStackTrace();
+                    }
+                }
                 else System.out.println("Not found!");
             } else if (choice == 3) {
                 System.out.print("Enter title: ");
                 Media m = store.findByTitle(sc.nextLine());
-                if (m instanceof Playable p) p.play();
+                if (m instanceof Playable p) {
+                    try {
+                        p.play();
+                    } catch  (PlayerException e) {
+                        JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                        e.printStackTrace();
+                    }
+                } 
                 else System.out.println("Cannot play this media!");
             } else if (choice == 4) {
                 seeCurrentCart();
@@ -66,8 +85,18 @@ public class Aims {
     public static void mediaDetailsMenu(Media m) {
         System.out.println("Options:\n1. Add to cart\n" + (m instanceof Playable ? "2. Play\n" : "") + "0. Back");
         int c = Integer.parseInt(sc.nextLine());
-        if (c == 1) cart.addMedia(m);
-        else if (c == 2 && m instanceof Playable p) p.play();
+        if (c == 1) try {
+            cart.addMedia(m);
+        } catch (LimitExceededException e)  {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
+        else if (c == 2 && m instanceof Playable p) try {
+            p.play();
+        } catch (PlayerException e) {
+            JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            e.printStackTrace();
+        }
     }
 
     public static void updateStore() {
@@ -112,7 +141,12 @@ public class Aims {
                 case 4 -> {
                     System.out.print("Title to play: ");
                     Media m = cart.findByTitle(sc.nextLine());
-                    if (m instanceof Playable p) p.play();
+                    if (m instanceof Playable p) try {
+                        p.play();
+                    } catch (PlayerException e) {
+                        JOptionPane.showMessageDialog(null, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                        e.printStackTrace();
+                    }
                     else System.out.println("Cannot play!");
                 }
                 case 5 -> {
