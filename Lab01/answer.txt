@@ -1,6 +1,13 @@
-"If you create a constructor method to build a DVD by title then create a constructor method to build a DVD by category. Does JAVA allow you to do this?"
--> No, Java does NOT allow this.
+Exercise 6.1: ChoosingOption
 
-Java differentiates overloaded constructors based on the types, order, and number of parameters (method signature), NOT parameter names.
+1. What happens if users choose "Cancel"?
+- When the user chooses "Cancel", JOptionPane.showConfirmDialog() returns JOptionPane.CANCEL_OPTION (value 2).
+- Because the ternary operator only checks (option == JOptionPane.YES_OPTION ? "Yes" : "No"), choosing "Cancel" evaluates to false and displays: "You've chosen: No".
 
-Both title and category are String types.
+2. How to customize the options to users (e.g., only "Yes" and "No", or "I do" and "I don't")?
+- For only "Yes" and "No": Pass JOptionPane.YES_NO_OPTION as the 4th parameter:
+  int option = JOptionPane.showConfirmDialog(null, "Do you want to change to the first class ticket?", "Choose an option", JOptionPane.YES_NO_OPTION);
+
+- For custom options ("I do" and "I don't"): Use JOptionPane.showOptionDialog() with an Object array:
+  Object[] options = {"I do", "I don't"};
+  int option = JOptionPane.showOptionDialog(null, "Do you want to change to the first class ticket?", "Choose an option", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options, options[0]);
