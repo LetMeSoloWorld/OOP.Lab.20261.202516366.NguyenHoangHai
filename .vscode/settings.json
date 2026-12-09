@@ -1,6 +1,10 @@
 {
   "java.project.sourcePaths": [
     "AimsProject/src",
-    "OtherProjects/src"
+    "OtherProjects/src",
+    "GUIProject/src"
+  ],
+  "java.project.referencedLibraries": [
+    "D:/javafx-sdk-21.0.13.1/lib/*.jar"
   ]
 }

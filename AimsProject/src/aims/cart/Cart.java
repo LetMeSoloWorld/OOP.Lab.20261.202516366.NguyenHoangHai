@@ -1,15 +1,17 @@
 package aims.cart;
 
-import java.util.ArrayList;
 import aims.media.Media;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class Cart {
     public static final int MAX_NUMBERS_ORDERED = 20;
-    private ArrayList<Media> itemsOrdered = new ArrayList<>();
+    private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
 
-    public void addMedia(Media media) {
+    public void addMedia(Media media) throws javax.naming.LimitExceededException {
         if (itemsOrdered.size() >= MAX_NUMBERS_ORDERED) {
-            System.out.println("The cart is full!");
+            throw new javax.naming.LimitExceededException(
+                "ERROR: The number of media has reached its limit");
         } else if (itemsOrdered.contains(media)) {
             System.out.println("Item already in cart: " + media.getTitle());
         } else {
@@ -63,6 +65,6 @@ public class Cart {
         return null;
     }
 
-    public ArrayList<Media> getItemsOrdered() { return itemsOrdered; }
+    public ObservableList<Media> getItemsOrdered() { return itemsOrdered; }
     public void emptyCart() { itemsOrdered.clear(); }
 }

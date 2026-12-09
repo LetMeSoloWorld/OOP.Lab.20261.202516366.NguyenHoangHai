@@ -2,6 +2,8 @@ package aims.media;
 
 import java.util.ArrayList;
 
+import aims.exception.PlayerException;
+
 public class CompactDisc extends Disc implements Playable {
     private String artist;
     private ArrayList<Track> tracks = new ArrayList<>();
@@ -37,10 +39,16 @@ public class CompactDisc extends Disc implements Playable {
     }
 
     @Override
-    public void play() {
-        System.out.println("Playing CD: " + this.getTitle());
-        System.out.println("CD length: " + this.getLength());
-        for (Track t : tracks) t.play();
+    public void play() throws PlayerException {
+        if (this.getLength() > 0) {
+            System.out.println("Playing CD: " + this.getTitle());
+            System.out.println("CD length: " + this.getLength());
+            try {
+                for (Track t : tracks) t.play();
+            } catch (PlayerException e) {
+                throw e;
+            }
+        } else throw new PlayerException("ERROR: CD length is non-positive!");
     }
 
     @Override
