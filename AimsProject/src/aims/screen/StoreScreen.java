@@ -61,6 +61,7 @@ public class StoreScreen extends JFrame {
         JButton btnCart = new JButton("View cart");
         btnCart.setPreferredSize(new Dimension(100, 50));
         btnCart.setMaximumSize(new Dimension(100, 50));
+        btnCart.addActionListener(e -> new CartScreen(cart));
 
         header.add(Box.createRigidArea(new Dimension(10, 10)));
         header.add(title);

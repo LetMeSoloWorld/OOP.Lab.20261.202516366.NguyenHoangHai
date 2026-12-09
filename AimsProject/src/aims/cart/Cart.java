@@ -2,10 +2,12 @@ package aims.cart;
 
 import java.util.ArrayList;
 import aims.media.Media;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class Cart {
     public static final int MAX_NUMBERS_ORDERED = 20;
-    private ArrayList<Media> itemsOrdered = new ArrayList<>();
+    private ObservableList<Media> itemsOrdered = FXCollections.observableArrayList();
 
     public void addMedia(Media media) {
         if (itemsOrdered.size() >= MAX_NUMBERS_ORDERED) {
@@ -63,6 +65,6 @@ public class Cart {
         return null;
     }
 
-    public ArrayList<Media> getItemsOrdered() { return itemsOrdered; }
+    public ObservableList<Media> getItemsOrdered() { return itemsOrdered; }
     public void emptyCart() { itemsOrdered.clear(); }
 }
