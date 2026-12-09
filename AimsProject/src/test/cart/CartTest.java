@@ -1,7 +1,7 @@
 package test.cart;
 
 import aims.cart.Cart;
-import aims.disc.DigitalVideoDisc;
+import aims.media.DigitalVideoDisc;
 
 public class CartTest {
     public static void main(String[] args) {

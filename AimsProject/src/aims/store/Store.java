@@ -1,32 +1,32 @@
 package aims.store;
 
-import aims.disc.DigitalVideoDisc;
+import java.util.ArrayList;
+import aims.media.Media;
 
 public class Store {
-    public static final int MAX_ITEMS = 100;
-    private DigitalVideoDisc[] itemsInStore = new DigitalVideoDisc[MAX_ITEMS];
-    private int qtyInStore = 0;
+    private ArrayList<Media> itemsInStore = new ArrayList<>();
 
-    public void addDVD(DigitalVideoDisc dvd) {
-        if (qtyInStore < MAX_ITEMS) {
-            itemsInStore[qtyInStore++] = dvd;
-            System.out.println("Added to store: " + dvd.getTitle());
+    public void addMedia(Media media) {
+        if (!itemsInStore.contains(media)) {
+            itemsInStore.add(media);
+            System.out.println("Added to store: " + media.getTitle());
+        }
+    }
+
+    public void removeMedia(Media media) {
+        if (itemsInStore.remove(media)) {
+            System.out.println("Removed from store: " + media.getTitle());
         } else {
-            System.out.println("Store is full!");
+            System.out.println("Item not found in store!");
         }
     }
 
-    public void removeDVD(DigitalVideoDisc dvd) {
-        for (int i = 0; i < qtyInStore; i++) {
-            if (itemsInStore[i] == dvd) {
-                for (int j = i; j < qtyInStore - 1; j++) {
-                    itemsInStore[j] = itemsInStore[j + 1];
-                }
-                itemsInStore[--qtyInStore] = null;
-                System.out.println("Removed from store: " + dvd.getTitle());
-                return;
-            }
+    public Media findByTitle(String title) {
+        for (Media m : itemsInStore) {
+            if (m.getTitle().equalsIgnoreCase(title)) return m;
         }
-        System.out.println("DVD not found in store!");
+        return null;
     }
+
+    public ArrayList<Media> getItemsInStore() { return itemsInStore; }
 }
