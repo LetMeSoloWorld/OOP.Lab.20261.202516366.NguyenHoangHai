@@ -1,6 +1,10 @@
 {
   "java.project.sourcePaths": [
     "AimsProject/src",
-    "OtherProjects/src"
+    "OtherProjects/src",
+    "GUIProject/src"
+  ],
+  "java.project.referencedLibraries": [
+    "D:/IntelliJ IDEA 2026.2.3/plugins/javaFX/lib/**/*.jar"
   ]
 }

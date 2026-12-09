@@ -9,8 +9,8 @@ public class StoreTest {
         DigitalVideoDisc dvd1 = new DigitalVideoDisc("The Lion King", "Animation", "Roger Allers", 87, 19.95f);
         DigitalVideoDisc dvd2 = new DigitalVideoDisc("Star Wars", "Science Fiction", "George Lucas", 87, 24.95f);
 
-        store.addDVD(dvd1);
-        store.addDVD(dvd2);
-        store.removeDVD(dvd1);
+        store.addMedia(dvd1);
+        store.addMedia(dvd2);
+        store.removeMedia(dvd1);
     }
 }
