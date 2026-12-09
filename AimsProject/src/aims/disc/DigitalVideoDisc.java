@@ -1,3 +1,4 @@
+package aims.disc;
 
 public class DigitalVideoDisc {
     private String title;

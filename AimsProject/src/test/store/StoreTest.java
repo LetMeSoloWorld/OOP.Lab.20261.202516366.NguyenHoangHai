@@ -1,3 +1,8 @@
+package test.store;
+
+import aims.disc.DigitalVideoDisc;
+import aims.store.Store;
+
 public class StoreTest {
     public static void main(String[] args) {
         Store store = new Store();

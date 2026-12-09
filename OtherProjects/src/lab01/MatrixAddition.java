@@ -1,3 +1,5 @@
+package lab01;
+
 public class MatrixAddition {
     public static void main(String[] args) {
         // Khởi tạo 2 ma trận hằng số[cite: 98]

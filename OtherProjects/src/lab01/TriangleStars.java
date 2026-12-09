@@ -1,3 +1,5 @@
+package lab01;
+
 import java.util.Scanner;
 public class TriangleStars {
     public static void main(String[] args){
