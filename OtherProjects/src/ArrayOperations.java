@@ -8,8 +8,13 @@ public class ArrayOperations {
         
         // In mảng siêu tốc bằng class Arrays
         System.out.println("Mảng sau khi sắp xếp: " + Arrays.toString(my_array)); //
-        
-        // TODO: Bạn tự viết thêm vòng lặp tính tổng và trung bình ở đây nhé![cite: 98]
+
+        int sum = 0;
+        for(int i : my_array) {
+            sum += i;
+        } float avg = (float) sum/my_array.length;
+
+        System.out.println("Tổng: " + sum + ", " + "Trung bình: " + avg); 
     }
 
     static void quickSort(int[] arr, int low, int high) {
