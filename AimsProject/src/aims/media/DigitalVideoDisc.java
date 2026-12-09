@@ -1,7 +1,5 @@
 package aims.media;
 
-import java.io.EOFException;
-
 import aims.exception.PlayerException;
 
 public class DigitalVideoDisc extends Disc implements Playable {

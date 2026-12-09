@@ -18,3 +18,10 @@ changeTitle() đổi được title vì dvd.setTitle(title) tác động trực 
 Mục 11 (Đa hình toString): Khi duyệt List<Media> gọi m.toString(), Java dùng liên kết động (dynamic binding) để tự động gọi đúng hàm toString() đã ghi đè của từng lớp con (CompactDisc, DigitalVideoDisc, Book).
 
 Mục 12 (Comparable vs Comparator): Nếu dùng Comparable, lớp Media phải implements Comparable<Media> và chỉ định nghĩa được duy nhất 1 quy tắc sắp xếp mặc định trong compareTo() (không có đồng thời 2 quy tắc như Comparator). Nếu DVD cần quy tắc riêng (title → giảm dần length → cost), ghi đè lại compareTo() trong DigitalVideoDisc.
+
+5. Mục 1.3 (So sánh AWT và Swing):
+- Top-level container: AWT dùng Frame (add component trực tiếp), Swing dùng JFrame (phải add component vào ContentPane qua getContentPane()).
+- Component: AWT (Label, TextField, Button) là heavyweight phụ thuộc giao diện HĐH; Swing (JLabel, JTextField, JButton) là lightweight, giao diện đồng nhất trên mọi HĐH.
+
+Mục 14 (Không catch PlayerException trong Aims):
+- Chương trình sẽ báo lỗi biên dịch (compile error) vì PlayerException kế thừa java.lang.Exception (checked exception), bắt buộc phải xử lý bằng try-catch hoặc khai báo throws ở nơi gọi.
